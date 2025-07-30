@@ -66,6 +66,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://smallsteps-hr.co.uk'
+  },
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png'
   }
 }
 
