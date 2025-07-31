@@ -118,21 +118,14 @@ const ContactPage = () => {
         ]
       };
 
-      // Send to Slack webhook
-      const slackWebhookUrl = 'https://hooks.slack.com/services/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';
+      // Send to Slack via Formspree webhook integration
+      // Note: Direct Slack requests from browser may be blocked by CORS
+      // Better to configure Slack integration in Formspree dashboard
       
-      try {
-        await fetch(slackWebhookUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(slackMessage),
-        });
-      } catch (slackError) {
-        console.warn('Slack notification failed:', slackError);
-        // Don't fail the form submission if Slack fails
-      }
+      console.log('Form submitted successfully. Slack notification should be configured in Formspree dashboard.');
+      
+      // Alternative: Use a serverless function or configure Formspree to send to Slack
+      // For now, let's use Formspree's webhook feature
 
       if (formspreeResponse.ok) {
         setSubmitStatus('success');
