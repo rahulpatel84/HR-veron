@@ -32,11 +32,12 @@ const ContactPage = () => {
     setSubmitStatus('idle');
 
     try {
-      // Send to Formspree for email handling
-      const response = await fetch('https://formspree.io/f/xwpqqrvj', {
+      // Send to Formspree for email handling (this should work fine)
+      const formspreeResponse = await fetch('https://formspree.io/f/xwpqqrvj', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
         },
         body: JSON.stringify({
           name: `${formData.firstName} ${formData.lastName}`,
@@ -50,7 +51,44 @@ const ContactPage = () => {
         })
       });
 
-      if (response.ok) {
+      // Try to send to Slack webhook, but don't let it fail the form submission
+      try {
+        // Create a simpler payload for Slack
+        const slackPayload = {
+          text: `🆕 New Contact Form Submission from ${formData.firstName} ${formData.lastName}`,
+          attachments: [
+            {
+              color: "good",
+              fields: [
+                { title: "Name", value: `${formData.firstName} ${formData.lastName}`, short: true },
+                { title: "Email", value: formData.email, short: true },
+                { title: "Phone", value: formData.phone, short: true },
+                { title: "Company", value: formData.companyName || 'Not provided', short: true },
+                { title: "Service", value: formData.serviceType, short: false },
+                { title: "Message", value: formData.message, short: false }
+              ],
+              footer: "Contact Form",
+              ts: Math.floor(Date.now() / 1000)
+            }
+          ]
+        };
+
+        const slackWebhookUrl = 'https://hooks.slack.com/services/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';
+        
+        await fetch(slackWebhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(slackPayload),
+          mode: 'no-cors' // This bypasses CORS but you won't get response status
+        });
+      } catch (slackError) {
+        console.warn('Slack notification failed:', slackError);
+        // Don't fail the form submission if Slack fails
+      }
+
+      if (formspreeResponse.ok) {
         setSubmitStatus('success');
         setFormData({
           firstName: '',
@@ -61,12 +99,11 @@ const ContactPage = () => {
           serviceType: '',
           message: ''
         });
-        console.log('Form submitted successfully to Formspree');
       } else {
-        console.error('Formspree error:', response.status, response.statusText);
         setSubmitStatus('error');
       }
-    } catch {
+    } catch (error) {
+      console.error('Form submission error:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
