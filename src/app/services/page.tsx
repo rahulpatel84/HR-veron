@@ -24,18 +24,18 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-indigo-500/20"></div>
         <div className="relative z-10 text-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-2 md:mb-4">
+            <svg className="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <div className="text-sm font-medium text-gray-700">Recruitment Strategy</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700">Recruitment Strategy</div>
         </div>
-        <div className="absolute top-4 right-4 w-12 h-12 bg-white/80 rounded-full flex items-center justify-center">
-          <svg className="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+        <div className="absolute top-2 right-2 md:top-4 md:right-4 w-8 h-8 md:w-12 md:h-12 bg-white/80 rounded-full flex items-center justify-center">
+          <svg className="w-4 h-4 md:w-6 md:h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
             <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
           </svg>
         </div>
@@ -60,19 +60,19 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-green-400/20 to-emerald-500/20"></div>
         <div className="relative z-10">
-          <div className="flex items-end space-x-2 mb-4">
-            <div className="w-8 h-16 bg-gradient-to-t from-green-500 to-green-400 rounded"></div>
-            <div className="w-8 h-24 bg-gradient-to-t from-emerald-500 to-emerald-400 rounded"></div>
-            <div className="w-8 h-20 bg-gradient-to-t from-green-500 to-green-400 rounded"></div>
-            <div className="w-8 h-28 bg-gradient-to-t from-emerald-500 to-emerald-400 rounded"></div>
+          <div className="flex items-end space-x-1 md:space-x-2 mb-2 md:mb-4">
+            <div className="w-6 h-12 md:w-8 md:h-16 bg-gradient-to-t from-green-500 to-green-400 rounded"></div>
+            <div className="w-6 h-16 md:w-8 md:h-24 bg-gradient-to-t from-emerald-500 to-emerald-400 rounded"></div>
+            <div className="w-6 h-14 md:w-8 md:h-20 bg-gradient-to-t from-green-500 to-green-400 rounded"></div>
+            <div className="w-6 h-20 md:w-8 md:h-28 bg-gradient-to-t from-emerald-500 to-emerald-400 rounded"></div>
           </div>
-          <div className="text-sm font-medium text-gray-700 text-center">Performance Strategy</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700 text-center">Performance Strategy</div>
         </div>
-        <div className="absolute top-4 left-4 w-12 h-12 bg-white/80 rounded-full flex items-center justify-center">
-          <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="absolute top-2 left-2 md:top-4 md:left-4 w-8 h-8 md:w-12 md:h-12 bg-white/80 rounded-full flex items-center justify-center">
+          <svg className="w-4 h-4 md:w-6 md:h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
           </svg>
         </div>
@@ -97,18 +97,18 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-purple-50 to-violet-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-purple-50 to-violet-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 to-violet-500/20"></div>
         <div className="relative z-10 text-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-purple-500 to-violet-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-purple-500 to-violet-600 rounded-full flex items-center justify-center mx-auto mb-2 md:mb-4">
+            <svg className="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <div className="text-sm font-medium text-gray-700">Compliance Strategy</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700">Compliance Strategy</div>
         </div>
-        <div className="absolute bottom-4 right-4 w-12 h-12 bg-white/80 rounded-full flex items-center justify-center">
-          <svg className="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+        <div className="absolute bottom-2 right-2 md:bottom-4 md:right-4 w-8 h-8 md:w-12 md:h-12 bg-white/80 rounded-full flex items-center justify-center">
+          <svg className="w-4 h-4 md:w-6 md:h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
           </svg>
         </div>
@@ -133,24 +133,24 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-yellow-50 to-orange-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-yellow-50 to-orange-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-orange-500/20"></div>
         <div className="relative z-10">
-          <div className="grid grid-cols-2 gap-3 mb-4">
-            <div className="w-16 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
+          <div className="grid grid-cols-2 gap-2 md:gap-3 mb-2 md:mb-4">
+            <div className="w-12 h-8 md:w-16 md:h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xs">401K</span>
             </div>
-            <div className="w-16 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-8 md:w-16 md:h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xs">Health</span>
             </div>
-            <div className="w-16 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-8 md:w-16 md:h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xs">PTO</span>
             </div>
-            <div className="w-16 h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-8 md:w-16 md:h-12 bg-gradient-to-br from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-xs">Bonus</span>
             </div>
           </div>
-          <div className="text-sm font-medium text-gray-700 text-center">Benefits Strategy</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700 text-center">Benefits Strategy</div>
         </div>
       </div>
     )
@@ -173,18 +173,18 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-teal-50 to-cyan-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-teal-50 to-cyan-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-teal-400/20 to-cyan-500/20"></div>
         <div className="relative z-10 text-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-teal-500 to-cyan-600 rounded-full flex items-center justify-center mx-auto mb-2 md:mb-4">
+            <svg className="w-8 h-8 md:w-10 md:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
           </div>
-          <div className="text-sm font-medium text-gray-700">Strategic Innovation</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700">Strategic Innovation</div>
         </div>
-        <div className="absolute top-4 right-4 w-8 h-8 bg-white/80 rounded-full"></div>
-        <div className="absolute bottom-4 left-4 w-6 h-6 bg-white/80 rounded-full"></div>
+        <div className="absolute top-2 right-2 md:top-4 md:right-4 w-6 h-6 md:w-8 md:h-8 bg-white/80 rounded-full"></div>
+        <div className="absolute bottom-2 left-2 md:bottom-4 md:left-4 w-4 h-4 md:w-6 md:h-6 bg-white/80 rounded-full"></div>
       </div>
     )
   },
@@ -206,27 +206,27 @@ const services = [
       </svg>
     ),
     illustration: (
-      <div className="relative w-full h-64 bg-gradient-to-br from-rose-50 to-pink-100 rounded-2xl flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-48 md:h-64 bg-gradient-to-br from-rose-50 to-pink-100 rounded-2xl flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-rose-400/20 to-pink-500/20"></div>
         <div className="relative z-10">
-          <div className="flex items-center justify-center space-x-2 mb-4">
-            <div className="w-12 h-16 bg-gradient-to-t from-rose-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+          <div className="flex items-center justify-center space-x-1 md:space-x-2 mb-2 md:mb-4">
+            <div className="w-8 h-12 md:w-12 md:h-16 bg-gradient-to-t from-rose-500 to-pink-500 rounded-lg flex items-center justify-center">
+              <svg className="w-4 h-4 md:w-6 md:h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <div className="w-12 h-20 bg-gradient-to-t from-pink-500 to-rose-500 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <div className="w-8 h-16 md:w-12 md:h-20 bg-gradient-to-t from-pink-500 to-rose-500 rounded-lg flex items-center justify-center">
+              <svg className="w-4 h-4 md:w-6 md:h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clipRule="evenodd" />
               </svg>
             </div>
-            <div className="w-12 h-14 bg-gradient-to-t from-rose-500 to-pink-500 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <div className="w-8 h-10 md:w-12 md:h-14 bg-gradient-to-t from-rose-500 to-pink-500 rounded-lg flex items-center justify-center">
+              <svg className="w-4 h-4 md:w-6 md:h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
               </svg>
             </div>
           </div>
-          <div className="text-sm font-medium text-gray-700 text-center">Learning Strategy</div>
+          <div className="text-xs md:text-sm font-medium text-gray-700 text-center">Learning Strategy</div>
         </div>
       </div>
     )
@@ -348,13 +348,13 @@ const ServicesPage = () => {
                   {service.illustration}
                   
                   {/* Floating Elements */}
-                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-[#3F4925] to-[#567359] rounded-full flex items-center justify-center shadow-lg animate-bounce">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="absolute -top-2 -right-2 md:-top-4 md:-right-4 w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-[#3F4925] to-[#567359] rounded-full flex items-center justify-center shadow-lg animate-bounce">
+                    <svg className="w-4 h-4 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
                   
-                  <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-yellow-400 rounded-full animate-pulse"></div>
+                  <div className="absolute -bottom-2 -left-2 md:-bottom-4 md:-left-4 w-6 h-6 md:w-8 md:h-8 bg-yellow-400 rounded-full animate-pulse"></div>
                 </div>
               </div>
             </div>
