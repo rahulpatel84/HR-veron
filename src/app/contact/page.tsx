@@ -33,7 +33,7 @@ const ContactPage = () => {
 
     try {
       // Send to Formspree for email handling
-      const formspreeResponse = await fetch('https://formspree.io/f/xwpqqrvj', {
+      const response = await fetch('https://formspree.io/f/xwpqqrvj', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -50,84 +50,7 @@ const ContactPage = () => {
         })
       });
 
-      // Send to Slack webhook directly
-      const slackMessage = {
-        text: "🆕 New Contact Form Submission",
-        blocks: [
-          {
-            type: "header",
-            text: {
-              type: "plain_text",
-              text: "🆕 New Contact Form Submission"
-            }
-          },
-          {
-            type: "section",
-            fields: [
-              {
-                type: "mrkdwn",
-                text: `*Name:*\n${formData.firstName} ${formData.lastName}`
-              },
-              {
-                type: "mrkdwn",
-                text: `*Email:*\n${formData.email}`
-              }
-            ]
-          },
-          {
-            type: "section",
-            fields: [
-              {
-                type: "mrkdwn",
-                text: `*Phone:*\n${formData.phone}`
-              },
-              {
-                type: "mrkdwn",
-                text: `*Company:*\n${formData.companyName || 'Not provided'}`
-              }
-            ]
-          },
-          {
-            type: "section",
-            fields: [
-              {
-                type: "mrkdwn",
-                text: `*Service of Interest:*\n${formData.serviceType}`
-              }
-            ]
-          },
-          {
-            type: "section",
-            text: {
-              type: "mrkdwn",
-              text: `*Message:*\n${formData.message}`
-            }
-          },
-          {
-            type: "divider"
-          },
-          {
-            type: "context",
-            elements: [
-              {
-                type: "mrkdwn",
-                text: `📅 Submitted: ${new Date().toLocaleString()}`
-              }
-            ]
-          }
-        ]
-      };
-
-      // Send to Slack via Formspree webhook integration
-      // Note: Direct Slack requests from browser may be blocked by CORS
-      // Better to configure Slack integration in Formspree dashboard
-      
-      console.log('Form submitted successfully. Slack notification should be configured in Formspree dashboard.');
-      
-      // Alternative: Use a serverless function or configure Formspree to send to Slack
-      // For now, let's use Formspree's webhook feature
-
-      if (formspreeResponse.ok) {
+      if (response.ok) {
         setSubmitStatus('success');
         setFormData({
           firstName: '',
@@ -138,7 +61,9 @@ const ContactPage = () => {
           serviceType: '',
           message: ''
         });
+        console.log('Form submitted successfully to Formspree');
       } else {
+        console.error('Formspree error:', response.status, response.statusText);
         setSubmitStatus('error');
       }
     } catch {
