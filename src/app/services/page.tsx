@@ -295,9 +295,9 @@ const ServicesPage = () => {
               className={`mb-16 lg:mb-32 last:mb-0 ${index % 2 === 0 ? '' : 'lg:flex-row-reverse'} flex flex-col lg:flex-row items-center gap-8 lg:gap-16 scroll-mt-24`}
             >
               {/* Mobile: Illustration First */}
-              <div className="w-full lg:flex-1 block lg:hidden">
-                <div className="relative max-w-lg mx-auto">
-                  <div className="transform scale-110">
+              <div className="w-full lg:flex-1 block lg:hidden mb-8">
+                <div className="relative max-w-lg mx-auto px-4 sm:px-6">
+                  <div className="transform scale-110 mx-4 sm:mx-6">
                     {service.illustration}
                   </div>
                   
