@@ -32,8 +32,8 @@ const ContactPage = () => {
     setSubmitStatus('idle');
 
     try {
-      // Using Formspree with Slack integration
-      const response = await fetch('https://formspree.io/f/xwpqqrvj', {
+      // Send to Formspree for email handling
+      const formspreeResponse = await fetch('https://formspree.io/f/xwpqqrvj', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -45,13 +45,96 @@ const ContactPage = () => {
           company: formData.companyName,
           service: formData.serviceType,
           message: formData.message,
-          // Add metadata for better Slack formatting
           _subject: `New HR consultation request from ${formData.firstName} ${formData.lastName}`,
           _replyto: formData.email
         })
       });
 
-      if (response.ok) {
+      // Send to Slack webhook directly
+      const slackMessage = {
+        text: "🆕 New Contact Form Submission",
+        blocks: [
+          {
+            type: "header",
+            text: {
+              type: "plain_text",
+              text: "🆕 New Contact Form Submission"
+            }
+          },
+          {
+            type: "section",
+            fields: [
+              {
+                type: "mrkdwn",
+                text: `*Name:*\n${formData.firstName} ${formData.lastName}`
+              },
+              {
+                type: "mrkdwn",
+                text: `*Email:*\n${formData.email}`
+              }
+            ]
+          },
+          {
+            type: "section",
+            fields: [
+              {
+                type: "mrkdwn",
+                text: `*Phone:*\n${formData.phone}`
+              },
+              {
+                type: "mrkdwn",
+                text: `*Company:*\n${formData.companyName || 'Not provided'}`
+              }
+            ]
+          },
+          {
+            type: "section",
+            fields: [
+              {
+                type: "mrkdwn",
+                text: `*Service of Interest:*\n${formData.serviceType}`
+              }
+            ]
+          },
+          {
+            type: "section",
+            text: {
+              type: "mrkdwn",
+              text: `*Message:*\n${formData.message}`
+            }
+          },
+          {
+            type: "divider"
+          },
+          {
+            type: "context",
+            elements: [
+              {
+                type: "mrkdwn",
+                text: `📅 Submitted: ${new Date().toLocaleString()}`
+              }
+            ]
+          }
+        ]
+      };
+
+      // Send to Slack webhook
+      const slackWebhookUrl = 'https://hooks.slack.com/services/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';
+      
+      try {
+        await fetch(slackWebhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(slackMessage),
+        });
+      } catch (slackError) {
+        console.warn('Slack notification failed:', slackError);
+        // Don't fail the form submission if Slack fails
+      }
+
+      if (formspreeResponse.ok) {
         setSubmitStatus('success');
         setFormData({
           firstName: '',
