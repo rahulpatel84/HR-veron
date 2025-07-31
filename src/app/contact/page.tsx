@@ -45,10 +45,8 @@ const ContactPage = () => {
       errors.email = 'Please enter a valid email address (e.g., user@company.com)';
     }
 
-    // Phone validation
-    if (!formData.phone) {
-      errors.phone = 'Phone number is required';
-    } else if (!validatePhone(formData.phone)) {
+    // Phone validation (optional)
+    if (formData.phone && !validatePhone(formData.phone)) {
       errors.phone = 'Please enter a valid phone number (e.g., +44 7123 456789, +1 555 123 4567)';
     }
 
@@ -287,7 +285,7 @@ const ContactPage = () => {
                 </div>
                 <div>
                   <label htmlFor="phone" className="block text-sm font-medium text-[#3F4925] mb-2">
-                    Phone Number *
+                    Phone Number
                   </label>
                   <input
                     type="tel"
@@ -295,7 +293,6 @@ const ContactPage = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    required
                     pattern="(\+\d{1,4}[\s-]?)?(\(?\d{1,4}\)?[\s-]?)?[\d\s-]{7,15}"
                     title="Please enter a valid phone number with country code (e.g., +44 7123 456789, +1 555 123 4567)"
                     className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:border-transparent transition-all duration-200 disabled:bg-gray-100 disabled:cursor-not-allowed placeholder:text-[#3F4925] placeholder:opacity-60 text-[#3F4925] ${
@@ -313,9 +310,9 @@ const ContactPage = () => {
                       {validationErrors.phone}
                     </p>
                   )}
-                  <p className="mt-1 text-xs text-gray-500">
+                  {/* <p className="mt-1 text-xs text-gray-500">
                     Accepted formats: +44 7123 456789, +1 (555) 123-4567, +91 98765 43210
-                  </p>
+                  </p> */}
                 </div>
               </div>
 
