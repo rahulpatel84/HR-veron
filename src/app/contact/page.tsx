@@ -32,12 +32,20 @@ const ContactPage = () => {
     setSubmitStatus('idle');
 
     try {
-      const response = await fetch('/api/contact', {
+      // Using Formspree for form submission (replace with your Formspree endpoint)
+      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          name: `${formData.firstName} ${formData.lastName}`,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.companyName,
+          service: formData.serviceType,
+          message: formData.message
+        })
       });
 
       if (response.ok) {
