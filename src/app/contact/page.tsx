@@ -32,37 +32,8 @@ const ContactPage = () => {
     setSubmitStatus('idle');
 
     try {
-      // For demo purposes, simulate successful submission
-      // Replace this with your actual form service
-      
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // Log form data for testing (remove in production)
-      console.log('Form submission:', {
-        name: `${formData.firstName} ${formData.lastName}`,
-        email: formData.email,
-        phone: formData.phone,
-        company: formData.companyName,
-        service: formData.serviceType,
-        message: formData.message
-      });
-
-      // Simulate successful submission
-      setSubmitStatus('success');
-      setFormData({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        companyName: '',
-        serviceType: '',
-        message: ''
-      });
-
-      // Uncomment below when you have a real form service:
-      /*
-      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      // Using Formspree with Slack integration
+      const response = await fetch('https://formspree.io/f/xwpqqrvj', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -73,7 +44,10 @@ const ContactPage = () => {
           phone: formData.phone,
           company: formData.companyName,
           service: formData.serviceType,
-          message: formData.message
+          message: formData.message,
+          // Add metadata for better Slack formatting
+          _subject: `New HR consultation request from ${formData.firstName} ${formData.lastName}`,
+          _replyto: formData.email
         })
       });
 
@@ -91,7 +65,6 @@ const ContactPage = () => {
       } else {
         setSubmitStatus('error');
       }
-      */
     } catch {
       setSubmitStatus('error');
     } finally {
