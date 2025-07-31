@@ -26,10 +26,13 @@ const ContactPage = () => {
   };
 
   const validatePhone = (phone: string): boolean => {
-    // UK phone number formats: +44 XXXX XXXXXX, 07XXX XXXXXX, 01XXX XXXXXX, 02X XXXX XXXX
-    const phoneRegex = /^(\+44\s?|0)([1-9]\d{8,9}|7\d{9})$/;
-    const cleanPhone = phone.replace(/\s+/g, '');
-    return phoneRegex.test(cleanPhone);
+    // International phone number formats: +[country code] followed by 7-15 digits
+    // Allows optional spaces, dashes, parentheses for formatting
+    const phoneRegex = /^(\+\d{1,4}[\s-]?)?(\(?\d{1,4}\)?[\s-]?)?[\d\s-]{7,15}$/;
+    const cleanPhone = phone.replace(/[\s()-]/g, '');
+    // Must have at least 7 digits and at most 15 digits after cleaning
+    const digitCount = (cleanPhone.match(/\d/g) || []).length;
+    return phoneRegex.test(phone) && digitCount >= 7 && digitCount <= 15;
   };
 
   const validateForm = (): boolean => {
@@ -46,7 +49,7 @@ const ContactPage = () => {
     if (!formData.phone) {
       errors.phone = 'Phone number is required';
     } else if (!validatePhone(formData.phone)) {
-      errors.phone = 'Please enter a valid UK phone number (e.g., +44 7123 456789 or 07123 456789)';
+      errors.phone = 'Please enter a valid phone number (e.g., +44 7123 456789, +1 555 123 4567)';
     }
 
     // Other required fields
@@ -293,14 +296,14 @@ const ContactPage = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    pattern="(\+44\s?|0)([1-9]\d{8,9}|7\d{9})"
-                    title="Please enter a valid UK phone number (e.g., +44 7123 456789 or 07123 456789)"
+                    pattern="(\+\d{1,4}[\s-]?)?(\(?\d{1,4}\)?[\s-]?)?[\d\s-]{7,15}"
+                    title="Please enter a valid phone number with country code (e.g., +44 7123 456789, +1 555 123 4567)"
                     className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:border-transparent transition-all duration-200 disabled:bg-gray-100 disabled:cursor-not-allowed placeholder:text-[#3F4925] placeholder:opacity-60 text-[#3F4925] ${
                       validationErrors.phone 
                         ? 'border-red-500 focus:ring-red-500' 
                         : 'border-gray-300 focus:ring-[#3F4925]'
                     }`}
-                    placeholder="+44 7123 456789"
+                    placeholder="+1 555 123 4567"
                   />
                   {validationErrors.phone && (
                     <p className="mt-1 text-sm text-red-600 flex items-center">
@@ -311,7 +314,7 @@ const ContactPage = () => {
                     </p>
                   )}
                   <p className="mt-1 text-xs text-gray-500">
-                    Accepted formats: +44 7123 456789, 07123 456789, 01234 567890
+                    Accepted formats: +44 7123 456789, +1 (555) 123-4567, +91 98765 43210
                   </p>
                 </div>
               </div>
