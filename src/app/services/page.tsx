@@ -276,7 +276,7 @@ const ServicesPage = () => {
       <section className="pt-20 pb-16 bg-gradient-to-br from-gray-50 to-[#E8F5E8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Our <span className="text-[#3F4925]">HR Services</span>
+            <span className="text-[#3F4925]">Our HR Services</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Expert HR consulting services designed to support your business growth at every stage. 

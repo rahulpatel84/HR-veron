@@ -102,7 +102,7 @@ const ContactPage = () => {
 
     try {
       // Send to Formspree for email handling (this should work fine)
-      const formspreeResponse = await fetch('https://formspree.io/f/xwpqqrvj', {
+      const formspreeResponse = await fetch('https://formspree.io/f/mrblawkz', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
