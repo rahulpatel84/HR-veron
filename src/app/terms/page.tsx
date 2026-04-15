@@ -223,7 +223,7 @@ const TermsPage = () => {
               </p>
               <div className="space-y-2 text-gray-600">
                 <p><strong>Email:</strong> hannah@smallsteps-hr.co.uk</p>
-                <p><strong>Phone:</strong> 07519 150607</p>
+                <p><strong>Phone:</strong> 07583 456256</p>
               </div>
             </div>
           </div>
