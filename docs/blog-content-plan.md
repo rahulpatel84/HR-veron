@@ -1,0 +1,20 @@
+# Blog content plan — December 2026
+
+Author: Hannah Sanford · 10 articles · all published at /blog/
+
+Each article: news hook → what it means for SMEs → practical checklist → "I can help you with that." CTA (mid-article) → sources → legal disclaimer.
+
+To use a real photo, add it to `public/blog/` and set `cover.src` on the post in `src/data/blog.ts`; the branded illustration is replaced automatically.
+
+| # | Date | Category | Title | CTA links to service | Preferred image |
+|---|---|---|---|---|---|
+| 1 | 2026-12-12 | Recruitment | [Googling candidates? The Court of Appeal ruling every hiring manager should read](/blog/social-media-checks-candidates-belief-discrimination/) | talent-acquisition-recruitment | Over-the-shoulder shot of a hiring manager scrolling a candidate profile on a laptop, phone beside it; warm office light, face not visible. |
+| 2 | 2026-12-11 | Employment law | [New dismissal protections for pregnant employees and new parents: what small employers need to know](/blog/new-dismissal-protections-pregnant-employees-new-parents/) | hr-compliance-legal-consulting | Natural-light photo of a parent returning to work — laptop open at a kitchen table, baby toys softly out of focus. Calm, optimistic, not staged. |
+| 3 | 2026-12-10 | AI & work | [AI is squeezing entry-level roles. Why cutting juniors could cost you later](/blog/ai-entry-level-jobs-talent-pipeline/) | hr-strategy-consulting | A senior colleague mentoring a young team member at a shared screen; genuine conversation, diverse pair, bright small-office setting. |
+| 4 | 2026-12-08 | AI & work | [31% of UK businesses say their team lacks AI skills. A practical upskilling plan for SMEs](/blog/ai-skills-gap-upskilling-plan-small-business/) | training-development | A small team of 4–5 in an informal workshop, one person demoing an AI tool on a screen, others taking notes. Energetic, collaborative, real people. |
+| 5 | 2026-12-07 | Employment law | [Unfair dismissal after six months from 1 January 2027: your probation checklist](/blog/unfair-dismissal-six-months-january-2027-probation-checklist/) | performance-management-consulting | Clean desk flat-lay: a paper calendar open at January 2027, a pen, a coffee and a printed probation review form. Neutral tones with olive accents. |
+| 6 | 2026-12-04 | Employment law | [Supreme Court clarifies whistleblowing claims: what it means for your managers](/blog/supreme-court-whistleblowing-ruling-dismissal-detriment/) | hr-compliance-legal-consulting | An employee raising a concern in a small meeting while colleagues listen attentively; candid, respectful atmosphere, soft daylight. |
+| 7 | 2026-12-02 | Pay & benefits | [National Living Wage rises to £13.21 in April 2027: a budgeting checklist for small employers](/blog/national-living-wage-april-2027-budget-checklist/) | employee-benefits-compensation | Café or shop owner reviewing a payroll spreadsheet on a tablet behind the counter; authentic small-business setting, warm tones. |
+| 8 | 2026-11-25 | AI & work | [A quarter of UK employers expect AI to cut headcount in 2027. Do it right — or don’t do it yet](/blog/cipd-ai-headcount-2027-redundancy-done-right/) | hr-strategy-consulting | Two or three business leaders planning around a whiteboard with sticky notes and a simple org chart; thoughtful mood, natural light. |
+| 9 | 2026-11-21 | Recruitment | [89% of employers think they’ve rejected real candidates over “AI” applications. How to hire well anyway](/blog/ai-generated-job-applications-hiring-real-candidates/) | talent-acquisition-recruitment | A recruiter at a laptop with a long list of applications on screen, a notepad with a short scoring grid beside it; focused, modern workspace. |
+| 10 | 2026-11-16 | Employment law | [Harassment law has changed: “all reasonable steps” and third parties — a checklist for small teams](/blog/sexual-harassment-all-reasonable-steps-third-party-duty/) | hr-compliance-legal-consulting | Small, diverse team in a relaxed training session, facilitator at a screen showing “Respect at work”; supportive, inclusive feel. |

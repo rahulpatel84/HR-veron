@@ -1,5 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { PageHero, Prose } from '@/components/ui';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -24,37 +25,27 @@ const PrivacyPage = () => {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      
-      {/* Hero Section */}
-      <section className="pt-20 pb-16 bg-gradient-to-br from-gray-50 to-[#E8F5E8]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Privacy Policy
-          </h1>
-          <p className="text-xl text-gray-600">
-            Your privacy is important to us. This policy explains how we collect, use, and protect your information.
-          </p>
-        </div>
-      </section>
+
+      <PageHero eyebrow="Legal" title="Privacy Policy" intro="Your privacy is important to us. This policy explains how we collect, use, and protect your information." />
 
       {/* Content Section */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="prose prose-lg max-w-none space-y-8">
+      <section className="py-16 lg:py-20">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <Prose>
             
-            <div className="bg-gray-50 rounded-xl p-6 mb-8">
-              <p className="text-sm text-gray-600 mb-2">
+            <div className="flex flex-wrap gap-x-8 gap-y-1 rounded-2xl border border-gray-200 bg-[#FAFAF7] px-6 py-4 text-sm">
+              <p>
                 <strong>Last Updated:</strong> {new Date().toLocaleDateString()}
               </p>
-              <p className="text-sm text-gray-600">
+              <p>
                 <strong>Effective Date:</strong> {new Date().toLocaleDateString()}
               </p>
             </div>
 
             {/* Introduction */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Introduction</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Introduction</h2>
+              <p>
                 Small Steps HR (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy 
                 explains how we collect, use, disclose, and safeguard your information when you visit our website 
                 or use our HR consulting services.
@@ -63,30 +54,30 @@ const PrivacyPage = () => {
 
             {/* Information We Collect */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Information We Collect</h2>
+              <h2>Information We Collect</h2>
               
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Personal Information</h3>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <h3>Personal Information</h3>
+              <p>
                 We may collect personal information that you voluntarily provide to us when you:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600 mb-6">
+              <ul>
                 <li>Contact us through our website forms</li>
                 <li>Schedule a consultation</li>
                 <li>Subscribe to our communications</li>
                 <li>Engage our consulting services</li>
               </ul>
 
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <p>
                 This information may include:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600 mb-6">
+              <ul>
                 <li>Name and contact information (email, phone number)</li>
                 <li>Company name and job title</li>
                 <li>Information about your business and HR needs</li>
               </ul>
 
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Website Usage Information</h3>
-              <p className="text-gray-600 leading-relaxed">
+              <h3>Website Usage Information</h3>
+              <p>
                 We currently do not use cookies, tracking pixels, or analytics tools on our website. 
                 We may collect basic server log information such as IP addresses and browser types for 
                 security and troubleshooting purposes only.
@@ -95,11 +86,11 @@ const PrivacyPage = () => {
 
             {/* How We Use Information */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">How We Use Your Information</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <h2>How We Use Your Information</h2>
+              <p>
                 We use the information we collect to:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600">
+              <ul>
                 <li>Respond to your inquiries and provide customer support</li>
                 <li>Schedule and conduct consultations</li>
                 <li>Deliver our HR consulting services</li>
@@ -111,12 +102,12 @@ const PrivacyPage = () => {
 
             {/* Information Sharing */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Information Sharing and Disclosure</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <h2>Information Sharing and Disclosure</h2>
+              <p>
                 We do not sell, trade, or rent your personal information to third parties. We may share 
                 your information only in the following limited circumstances:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600">
+              <ul>
                 <li>With your explicit consent</li>
                 <li>To comply with legal obligations or respond to lawful requests</li>
                 <li>To protect our rights, property, or safety, or that of others</li>
@@ -126,8 +117,8 @@ const PrivacyPage = () => {
 
             {/* Data Security */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Data Security</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Data Security</h2>
+              <p>
                 We implement appropriate technical and organizational security measures to protect your 
                 personal information against unauthorized access, alteration, disclosure, or destruction. 
                 However, no method of transmission over the internet or electronic storage is 100% secure.
@@ -136,8 +127,8 @@ const PrivacyPage = () => {
 
             {/* Data Retention */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Data Retention</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Data Retention</h2>
+              <p>
                 We retain your personal information only for as long as necessary to fulfill the purposes 
                 outlined in this policy, unless a longer retention period is required by law. When we no 
                 longer need your information, we will securely delete or anonymize it.
@@ -146,11 +137,11 @@ const PrivacyPage = () => {
 
             {/* Your Rights */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Your Rights</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <h2>Your Rights</h2>
+              <p>
                 You have the right to:
               </p>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600">
+              <ul>
                 <li>Access and review the personal information we have about you</li>
                 <li>Request correction of inaccurate information</li>
                 <li>Request deletion of your personal information</li>
@@ -161,8 +152,8 @@ const PrivacyPage = () => {
 
             {/* Third-Party Links */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Third-Party Links</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Third-Party Links</h2>
+              <p>
                 Our website may contain links to third-party sites. We are not responsible for the privacy 
                 practices or content of these external sites. We encourage you to review their privacy 
                 policies before providing any personal information.
@@ -171,8 +162,8 @@ const PrivacyPage = () => {
 
             {/* Children's Privacy */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Children's Privacy</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Children's Privacy</h2>
+              <p>
                 Our services are not directed to individuals under 18 years of age. We do not knowingly 
                 collect personal information from children under 18. If you become aware that a child has 
                 provided us with personal information, please contact us.
@@ -181,8 +172,8 @@ const PrivacyPage = () => {
 
             {/* Changes to Policy */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Changes to This Privacy Policy</h2>
-              <p className="text-gray-600 leading-relaxed">
+              <h2>Changes to This Privacy Policy</h2>
+              <p>
                 We may update this Privacy Policy from time to time. We will notify you of any material 
                 changes by posting the new policy on this page and updating the "Last Updated" date. 
                 Your continued use of our services after such changes constitutes acceptance of the updated policy.
@@ -191,15 +182,15 @@ const PrivacyPage = () => {
 
             {/* Cookies and Tracking */}
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Cookies and Tracking</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+              <h2>Cookies and Tracking</h2>
+              <p>
                 We use cookies and similar tracking technologies to enhance your browsing experience, 
                 analyze website traffic, and personalize content. Our cookie policy is designed to be 
                 transparent and give you control over your data.
               </p>
               
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Types of Cookies We Use</h3>
-              <ul className="list-disc pl-6 space-y-2 text-gray-600 mb-6">
+              <h3>Types of Cookies We Use</h3>
+              <ul>
                 <li>
                   <strong>Necessary Cookies:</strong> Essential for website functionality, 
                   including navigation and security. These cannot be disabled.
@@ -214,7 +205,7 @@ const PrivacyPage = () => {
                 </li>
               </ul>
               
-              <p className="text-gray-600 leading-relaxed">
+              <p>
                 You can manage your cookie preferences at any time using the cookie consent widget 
                 available on our website. By continuing to use our site, you consent to the use of 
                 cookies as described in this policy.
@@ -222,17 +213,17 @@ const PrivacyPage = () => {
             </div>
 
             {/* Contact Information */}
-            <div className="bg-[#E8F5E8] rounded-xl p-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Contact Us</h2>
-              <p className="text-gray-600 leading-relaxed mb-4">
+            <div className="rounded-2xl border border-[#3F4925]/15 bg-[#F7FBF6] p-7">
+              <h2>Contact Us</h2>
+              <p>
                 If you have any questions about this Privacy Policy or our privacy practices, please contact us:
               </p>
-              <div className="space-y-2 text-gray-600">
-                <p><strong>Email:</strong> hannah@smallsteps-hr.co.uk</p>
+              <div className="mt-3 space-y-1">
+                <p><strong>Email:</strong> hannah.sanford@smallsteps-hr.co.uk</p>
                 <p><strong>Phone:</strong> 07583 456256</p>
               </div>
             </div>
-          </div>
+          </Prose>
         </div>
       </section>
 

@@ -2,113 +2,115 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { ViewToggle } from '@/components/ViewMode';
+import { business } from '@/data/business';
+
+const navItems = [
+  { href: '/services', label: 'Services' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
-  const navItems = [
-    { href: '/services', label: 'Services' },
-    { href: '/about', label: 'About' },
-    { href: '/pricing', label: 'Pricing' },
-    { href: '/contact', label: 'Contact' }
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isActive = (href: string) => pathname?.startsWith(href);
 
   return (
-    <nav className="bg-white backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="flex items-center">
-              <div className="w-40 h-16 mr-3 flex items-center justify-center">
-                <Image
-                  src="/Small_Steps_HR_logo.png"
-                  alt="Small Steps HR Logo"
-                  width={150}
-                  height={150}
-                  className="object-contain max-w-full max-h-full"
-                />
-              </div>
-            </Link>
-          </div>
+    <nav
+      className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+        scrolled ? 'border-gray-200/80 bg-white/85 backdrop-blur-xl' : 'border-transparent bg-white'
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-18 items-center justify-between gap-4 py-3">
+          <Link href="/" className="flex shrink-0 items-center" aria-label={`${business.name} home`}>
+            <Image src="/Small_Steps_HR_logo.png" alt="Small Steps HR" width={150} height={150} className="h-12 w-auto object-contain" priority />
+          </Link>
 
-          {/* Navigation Items */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-md font-medium text-gray-900 
-                  transition-all duration-300 
-                  hover:text-[#3F4925] 
-                  hover:scale-105 
-                  hover:underline 
-                  hover:underline-offset-4 
-                  hover:decoration-2 
-                  hover:decoration-[#3F4925]"
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  isActive(item.href) ? 'bg-[#E8F5E8] text-[#3F4925]' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                }`}
               >
                 {item.label}
               </Link>
             ))}
-
-            {/* Book Consultation Button */}
-            <Link
-              href="https://calendly.com/hannah-smallsteps-hr/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-[#3F4925] text-white text-lg font-semibold rounded-lg 
-                transition-all duration-300 
-                hover:bg-[#2D3518] 
-                hover:shadow-lg 
-                hover:scale-105 
-                transform"
-            >
-              Book Consultation
-            </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          <div className="hidden items-center gap-3 lg:flex">
+            <ViewToggle />
+            <a
+              href={business.contact.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#3F4925] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2D3518] hover:shadow-md"
+            >
+              Book free call
+              <span className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          </div>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <ViewToggle className="scale-90" />
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-900 hover:text-[#3F4925] focus:outline-none"
+              className="rounded-lg p-2 text-gray-900 hover:bg-gray-100"
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
             >
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {isMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7h16M4 12h16M4 17h16" />
                 )}
               </svg>
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-gray-900 hover:bg-[#3F4925] hover:text-white block px-3 py-2 rounded-md text-base font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="space-y-1 border-t border-gray-100 pb-4 pt-3 lg:hidden">
+            {navItems.map((item) => (
               <Link
-                href="https://calendly.com/hannah-smallsteps-hr/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full text-center bg-[#3F4925] text-white px-3 py-2 rounded-md text-base font-semibold"
+                key={item.href}
+                href={item.href}
+                className={`block rounded-xl px-4 py-3 text-base font-medium ${
+                  isActive(item.href) ? 'bg-[#E8F5E8] text-[#3F4925]' : 'text-gray-800 hover:bg-gray-50'
+                }`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Book Consultation
+                {item.label}
               </Link>
-            </div>
+            ))}
+            <a
+              href={business.contact.booking}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 block rounded-xl bg-[#3F4925] px-4 py-3 text-center text-base font-semibold text-white"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Book free consultation
+            </a>
           </div>
         )}
       </div>
@@ -116,4 +118,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar; 
+export default Navbar;

@@ -2,8 +2,10 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import LayoutClient from './layout-client'
+import { buildJsonLd } from '@/lib/agent-content'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const jsonLd = JSON.stringify(buildJsonLd()).replace(/</g, '\\u003c')
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://smallsteps-hr.co.uk'),
@@ -65,7 +67,14 @@ export const metadata: Metadata = {
     }
   },
   alternates: {
-    canonical: 'https://smallsteps-hr.co.uk'
+    canonical: 'https://smallsteps-hr.co.uk',
+    types: {
+      'text/plain': [
+        { url: '/llms.txt', title: 'llms.txt' },
+        { url: '/llms-full.txt', title: 'llms-full.txt' }
+      ],
+      'application/json': [{ url: '/agent.json', title: 'Agent manifest' }]
+    }
   },
   icons: {
     icon: '/favicon.png',
@@ -80,8 +89,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en-GB" className={inter.variable}>
       <body className={inter.className}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <LayoutClient>{children}</LayoutClient>
       </body>
     </html>
