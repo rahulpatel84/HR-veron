@@ -20,7 +20,7 @@ export const business = {
     phoneDisplay: '07583 456256',
     phoneE164: '+447583456256',
     whatsapp: 'https://wa.me/447583456256',
-    booking: 'https://calendly.com/hannah-smallsteps-hr/30min',
+    booking: 'https://meet.google.com/ypq-nfnp-vmm',
   },
   areaServed: 'United Kingdom',
   languages: ['English'],
