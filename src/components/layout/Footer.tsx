@@ -11,7 +11,7 @@ const Footer = () => {
   return (
     <footer className="border-t border-gray-100 bg-white text-gray-700">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto]">
           <div className="space-y-5">
             <Image src="/Small_Steps_HR_logo.png" alt="Small Steps HR" width={200} height={200} className="h-16 w-auto object-contain" />
             <p className="max-w-sm text-sm leading-relaxed text-gray-600">{business.tagline}</p>
@@ -62,7 +62,7 @@ const Footer = () => {
             <h3 className="text-sm font-semibold text-gray-900">Get in touch</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href={`tel:${business.contact.phoneE164}`} className={linkCls}>{business.contact.phoneDisplay}</a></li>
-              <li><a href={`mailto:${business.contact.email}`} className={`${linkCls} break-all`}>{business.contact.email}</a></li>
+              <li><a href={`mailto:${business.contact.email}`} className={`${linkCls} whitespace-nowrap`}>{business.contact.email}</a></li>
             </ul>
             <a
               href={business.contact.booking}
